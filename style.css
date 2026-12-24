@@ -1,0 +1,684 @@
+/* ЛР3. 2D и 3D трансформации. Сичкар С. А., ИВТ-6. */
+*{
+  box-sizing:border-box}
+  body{
+    margin:0;
+    background:#f7f6f2;
+    color:#25312e;
+    font:16px/1.5 Arial,sans-serif}
+    header,main,footer{
+      max-width:1060px;
+      margin:auto;
+      padding:24px}
+      header{
+        display:flex;
+        justify-content:space-between;
+        gap:20px;
+        align-items:center;
+        border-bottom:1px solid #deded5}
+        header>span{
+          font-weight:bold}
+          nav{
+            display:flex;
+            flex-wrap:wrap;
+            gap:18px}
+            a{
+              color:#355b58;
+              text-underline-offset:5px}
+              nav a{
+                text-decoration:none;
+                padding:8px 0}
+                nav a[aria-current]{
+                  border-bottom:2px solid #355b58}
+                  h1{
+                    font:40px/1.15 Georgia,serif;
+                    margin:10px 0 30px}
+                    .number{
+                      font-size:12px;
+                      text-transform:uppercase;
+                      letter-spacing:.12em;
+                      color:#69736d;
+                      margin-top:25px}
+                      .stage{
+                        width:100%;
+                        height:440px;
+                        border:0;
+                        border-radius:8px;
+                        position:relative;
+                        overflow:hidden;
+                        display:block}
+                        .hint,.source{
+                          font-size:14px;
+                          color:#606e66}
+                          .source{
+                            margin-top:20px}
+                            footer{
+                              font-size:12px;
+                              color:#6e756f}
+                              .action{
+                                border:0;
+                                background:#355b58;
+                                color:white;
+                                padding:11px 23px;
+                                border-radius:4px;
+                                cursor:pointer;
+                                font:inherit;
+                                margin-top:20px}
+                                button:focus-visible,a:focus-visible{
+                                  outline:3px solid #d99e39;
+                                  outline-offset:5px}
+                                  /* 9: покой, левый шар, правый шар;
+                                  периоды увеличиваются. */
+                                  .cradle{
+                                    background:#ede9dd;
+                                    cursor:pointer}
+                                    .pendulums{
+                                      position:absolute;
+                                      left:50%;
+                                      top:85px;
+                                      display:flex;
+                                      width:238px;
+                                      transform:translateX(-50%)}
+                                      .pendulum{
+                                        display:block;
+                                        position:relative;
+                                        width:34px;
+                                        height:160px;
+                                        transform-origin:50% 0}
+                                        .ball{
+                                          position:absolute;
+                                          bottom:0;
+                                          left:0;
+                                          width:34px;
+                                          height:34px;
+                                          border-radius:50%;
+                                          background:#375e70}
+                                          .p1 .ball{
+                                            background:#405671}
+                                            .p2 .ball{
+                                              background:#635368}
+                                              .p3 .ball{
+                                                background:#8a4d52}
+                                                .p4 .ball{
+                                                  background:#af443b}
+                                                  .p5 .ball{
+                                                    background:#cc3f2d}
+                                                    .p6 .ball{
+                                                      background:#dd3c25}
+                                                      .shadows{
+                                                        position:absolute;
+                                                        display:flex;
+                                                        gap:0;
+                                                        left:50%;
+                                                        top:300px;
+                                                        transform:translateX(-50%)}
+                                                        .shadows i{
+                                                          width:34px;
+                                                          height:8px;
+                                                          background:#b7ac9c;
+                                                          filter:blur(4px);
+                                                          opacity:.17;
+                                                          border-radius:50%}
+                                                          .playing .p0{
+                                                            animation:left-swing 16s ease-in-out both}
+                                                            .playing .p6{
+                                                              animation:right-swing 16s ease-in-out both}
+                                                              @keyframes left-swing{
+                                                                0%{
+                                                                  transform:rotate(0)}
+                                                                  5%{
+                                                                    transform:rotate(42deg)}
+                                                                    10%,22%{
+                                                                      transform:rotate(0)}
+                                                                      29%{
+                                                                        transform:rotate(31deg)}
+                                                                        36%,50%{
+                                                                          transform:rotate(0)}
+                                                                          58%{
+                                                                            transform:rotate(18deg)}
+                                                                            66%,82%{
+                                                                              transform:rotate(0)}
+                                                                              88%{
+                                                                                transform:rotate(5deg)}
+                                                                                94%,100%{
+                                                                                  transform:rotate(0)}
+                                                                                }
+                                                                                @keyframes right-swing{
+                                                                                  0%,10%{
+                                                                                    transform:rotate(0)}
+                                                                                    16%{
+                                                                                      transform:rotate(-37deg)}
+                                                                                      22%,36%{
+                                                                                        transform:rotate(0)}
+                                                                                        43%{
+                                                                                          transform:rotate(-25deg)}
+                                                                                          50%,66%{
+                                                                                            transform:rotate(0)}
+                                                                                            74%{
+                                                                                              transform:rotate(-11deg)}
+                                                                                              82%,94%{
+                                                                                                transform:rotate(0)}
+                                                                                                97%{
+                                                                                                  transform:rotate(-2deg)}
+                                                                                                  100%{
+                                                                                                    transform:rotate(0)}
+                                                                                                  }
+                                                                                                  /* 10: каждый шаг меняет кадр вертикального спрайта. */
+                                                                                                  .writing-stage{
+                                                                                                    background:white;
+                                                                                                    display:grid;
+                                                                                                    place-items:center;
+                                                                                                    padding:30px}
+                                                                                                    .writing{
+                                                                                                      width:min(600px,100%);
+                                                                                                      aspect-ratio:600/222;
+                                                                                                      background-image:url('assets/writing-sprite.png');
+                                                                                                      background-size:100% 10100%;
+                                                                                                      background-position:0 0;
+                                                                                                      background-repeat:no-repeat}
+                                                                                                      .playing .writing{
+                                                                                                        animation:write 7s steps(100,end) forwards}
+                                                                                                        @keyframes write{
+                                                                                                          to{
+                                                                                                            background-position:0 100%}
+                                                                                                          }
+                                                                                                          /* 13: PNG муравья, координаты маршрутов относительно кубика. */
+                                                                                                          .ants-stage{
+                                                                                                            background:#8ee58b;
+                                                                                                            display:grid;
+                                                                                                            place-items:center}
+                                                                                                            .sugar{
+                                                                                                              position:relative;
+                                                                                                              width:280px;
+                                                                                                              height:280px;
+                                                                                                              background:#fff;
+                                                                                                              box-shadow:24px 25px 45px #4a9f4d33;
+                                                                                                              display:grid;
+                                                                                                              place-items:center}
+                                                                                                              .sugar h2{
+                                                                                                                font: bold 29px/1.2 Impact,'Arial Narrow',sans-serif;
+                                                                                                                margin:0}
+                                                                                                                .ant{
+                                                                                                                  position:absolute;
+                                                                                                                  width:26px;
+                                                                                                                  height:33px;
+                                                                                                                  object-fit:contain;
+                                                                                                                  mix-blend-mode:multiply;
+                                                                                                                  animation:ant-walk 15s linear infinite;
+                                                                                                                  offset-rotate:auto 90deg}
+                                                                                                                  .ant1{
+                                                                                                                    offset-path:polygon(8% 8%,92% 8%,92% 92%,8% 92%,8% 8%)}
+                                                                                                                    .ant2{
+                                                                                                                      offset-path:polygon(20% 0%,80% 35%,65% 85%,0% 70%,20% 0%);
+                                                                                                                      animation-duration:19s;
+                                                                                                                      animation-delay:-7s}
+                                                                                                                      .ant3{
+                                                                                                                        offset-path:polygon(-8% 95%,30% 75%,70% 100%,108% 30%,65% 2%,-8% 95%);
+                                                                                                                        animation-duration:23s;
+                                                                                                                        animation-delay:-13s}
+                                                                                                                        .ant4{
+                                                                                                                          offset-path:polygon(95% 5%,70% 20%,45% 7%,20% 40%,60% 65%,95% 5%);
+                                                                                                                          animation-duration:17s;
+                                                                                                                          animation-delay:-4s}
+                                                                                                                          .paused .ant{
+                                                                                                                            animation-play-state:paused}
+                                                                                                                            @keyframes ant-walk{
+                                                                                                                              to{
+                                                                                                                                offset-distance:100%}
+                                                                                                                              }
+                                                                                                                              /* 18: фигуры Marvel целиком состоят из HTML-элементов. */
+                                                                                                                              .marvel-stage{
+                                                                                                                                background:#fff;
+                                                                                                                                perspective:850px;
+                                                                                                                                display:grid;
+                                                                                                                                place-items:center}
+                                                                                                                                .team{
+                                                                                                                                  position:relative;
+                                                                                                                                  width:680px;
+                                                                                                                                  height:330px;
+                                                                                                                                  transform-style:preserve-3d}
+                                                                                                                                  .hero{
+                                                                                                                                    position:absolute;
+                                                                                                                                    bottom:25px;
+                                                                                                                                    width:125px;
+                                                                                                                                    height:205px;
+                                                                                                                                    border:0;
+                                                                                                                                    background:none;
+                                                                                                                                    cursor:pointer;
+                                                                                                                                    color:inherit;
+                                                                                                                                    padding:0;
+                                                                                                                                    transform-style:preserve-3d}
+                                                                                                                                    .hero span,.hero i{
+                                                                                                                                      display:block;
+                                                                                                                                      position:absolute}
+                                                                                                                                      .hero .torso{
+                                                                                                                                        top:55px;
+                                                                                                                                        left:25px;
+                                                                                                                                        width:75px;
+                                                                                                                                        height:87px;
+                                                                                                                                        background:#a33416;
+                                                                                                                                        border-radius:12px 12px 30px 30px}
+                                                                                                                                        .hero .head{
+                                                                                                                                          top:24px;
+                                                                                                                                          left:50px;
+                                                                                                                                          width:28px;
+                                                                                                                                          height:36px;
+                                                                                                                                          background:#edc36c;
+                                                                                                                                          border-radius:7px 7px 3px 3px}
+                                                                                                                                          .hero .eyes{
+                                                                                                                                            top:11px;
+                                                                                                                                            left:5px;
+                                                                                                                                            width:6px;
+                                                                                                                                            height:3px;
+                                                                                                                                            background:white;
+                                                                                                                                            box-shadow:12px 0 white}
+                                                                                                                                            .hero .arm{
+                                                                                                                                              top:64px;
+                                                                                                                                              width:23px;
+                                                                                                                                              height:78px;
+                                                                                                                                              background:#a33416;
+                                                                                                                                              border-radius:15px;
+                                                                                                                                              transform-origin:50% 10px}
+                                                                                                                                              .hero .arm.left{
+                                                                                                                                                left:7px;
+                                                                                                                                                transform:rotate(-8deg)}
+                                                                                                                                                .hero .arm.right{
+                                                                                                                                                  right:7px;
+                                                                                                                                                  transform:rotate(8deg)}
+                                                                                                                                                  .hero .legs{
+                                                                                                                                                    top:132px;
+                                                                                                                                                    left:33px;
+                                                                                                                                                    width:60px;
+                                                                                                                                                    height:70px}
+                                                                                                                                                    .hero .legs i{
+                                                                                                                                                      width:20px;
+                                                                                                                                                      height:70px;
+                                                                                                                                                      background:#a33416;
+                                                                                                                                                      left:0;
+                                                                                                                                                      border-top:25px solid #edc36c}
+                                                                                                                                                      .hero .legs i+i{
+                                                                                                                                                        left:40px}
+                                                                                                                                                        .iron{
+                                                                                                                                                          left:15px;
+                                                                                                                                                          z-index:3}
+                                                                                                                                                          .iron .head{
+                                                                                                                                                            border:5px solid #a33416;
+                                                                                                                                                            border-top-width:2px}
+                                                                                                                                                            .iron .eyes{
+                                                                                                                                                              left:0;
+                                                                                                                                                              top:10px;
+                                                                                                                                                              width:5px;
+                                                                                                                                                              box-shadow:10px 0 white}
+                                                                                                                                                              .iron .reactor{
+                                                                                                                                                                top:74px;
+                                                                                                                                                                left:52px;
+                                                                                                                                                                width:22px;
+                                                                                                                                                                height:22px;
+                                                                                                                                                                border-radius:50%;
+                                                                                                                                                                background:#fefbd7;
+                                                                                                                                                                box-shadow:0 0 0 5px #d99e28}
+                                                                                                                                                                .iron .beam{
+                                                                                                                                                                  top:128px;
+                                                                                                                                                                  left:100px;
+                                                                                                                                                                  width:150px;
+                                                                                                                                                                  height:14px;
+                                                                                                                                                                  background:#fff8bb;
+                                                                                                                                                                  border-radius:50%;
+                                                                                                                                                                  box-shadow:0 0 15px 6px #f8e477;
+                                                                                                                                                                  transform:scaleX(0);
+                                                                                                                                                                  transform-origin:left;
+                                                                                                                                                                  opacity:0}
+                                                                                                                                                                  .iron.playing .right{
+                                                                                                                                                                    animation:repulsor-arm 2.4s ease-in-out}
+                                                                                                                                                                    .iron.playing .beam{
+                                                                                                                                                                      animation:beam 2.4s ease-in-out}
+                                                                                                                                                                      .iron.playing .reactor{
+                                                                                                                                                                        animation:reactor 2.4s ease-in-out}
+                                                                                                                                                                        @keyframes repulsor-arm{
+                                                                                                                                                                          25%,70%{
+                                                                                                                                                                            transform:rotate(-80deg)}
+                                                                                                                                                                          }
+                                                                                                                                                                          @keyframes beam{
+                                                                                                                                                                            0%,25%,85%,100%{
+                                                                                                                                                                              opacity:0;
+                                                                                                                                                                              transform:scaleX(0)}
+                                                                                                                                                                              40%,70%{
+                                                                                                                                                                                opacity:1;
+                                                                                                                                                                                transform:scaleX(1)}
+                                                                                                                                                                              }
+                                                                                                                                                                              @keyframes reactor{
+                                                                                                                                                                                40%,70%{
+                                                                                                                                                                                  box-shadow:0 0 24px 12px #ffd84b}
+                                                                                                                                                                                }
+                                                                                                                                                                                .hulk{
+                                                                                                                                                                                  left:260px;
+                                                                                                                                                                                  bottom:25px;
+                                                                                                                                                                                  width:190px;
+                                                                                                                                                                                  height:290px;
+                                                                                                                                                                                  z-index:1}
+                                                                                                                                                                                  .hulk .torso{
+                                                                                                                                                                                    left:18px;
+                                                                                                                                                                                    top:80px;
+                                                                                                                                                                                    width:154px;
+                                                                                                                                                                                    height:145px;
+                                                                                                                                                                                    background:#9eaf00;
+                                                                                                                                                                                    border-radius:60px 60px 55px 55px}
+                                                                                                                                                                                    .hulk .head{
+                                                                                                                                                                                      left:77px;
+                                                                                                                                                                                      top:37px;
+                                                                                                                                                                                      width:38px;
+                                                                                                                                                                                      height:55px;
+                                                                                                                                                                                      background:#9eaf00;
+                                                                                                                                                                                      border-radius:8px;
+                                                                                                                                                                                      border-top:9px solid #244300}
+                                                                                                                                                                                      .hulk .eyes{
+                                                                                                                                                                                        top:4px;
+                                                                                                                                                                                        background:#172d00;
+                                                                                                                                                                                        box-shadow:16px 0 #172d00}
+                                                                                                                                                                                        .hulk .arm{
+                                                                                                                                                                                          background:#9eaf00;
+                                                                                                                                                                                          top:94px;
+                                                                                                                                                                                          width:48px;
+                                                                                                                                                                                          height:115px;
+                                                                                                                                                                                          border-radius:45%;
+                                                                                                                                                                                          transform-origin:50% 20px}
+                                                                                                                                                                                          .hulk .arm.left{
+                                                                                                                                                                                            left:-13px;
+                                                                                                                                                                                            transform:rotate(10deg)}
+                                                                                                                                                                                            .hulk .arm.right{
+                                                                                                                                                                                              right:-13px;
+                                                                                                                                                                                              transform:rotate(-10deg)}
+                                                                                                                                                                                              .hulk .legs{
+                                                                                                                                                                                                top:211px;
+                                                                                                                                                                                                left:50px;
+                                                                                                                                                                                                width:90px}
+                                                                                                                                                                                                .hulk .legs i{
+                                                                                                                                                                                                  width:30px;
+                                                                                                                                                                                                  height:75px;
+                                                                                                                                                                                                  background:#9eaf00;
+                                                                                                                                                                                                  border-top:31px solid #654386}
+                                                                                                                                                                                                  .hulk .legs i+i{
+                                                                                                                                                                                                    left:60px}
+                                                                                                                                                                                                    .hulk .mouth{
+                                                                                                                                                                                                      left:86px;
+                                                                                                                                                                                                      top:69px;
+                                                                                                                                                                                                      width:20px;
+                                                                                                                                                                                                      height:4px;
+                                                                                                                                                                                                      background:#4c2118;
+                                                                                                                                                                                                      border-top:2px solid #fff}
+                                                                                                                                                                                                      .hulk.playing .left{
+                                                                                                                                                                                                        animation:hulk-left 2.6s ease-in-out}
+                                                                                                                                                                                                        .hulk.playing .right{
+                                                                                                                                                                                                          animation:hulk-right 2.6s ease-in-out}
+                                                                                                                                                                                                          .hulk.playing .mouth{
+                                                                                                                                                                                                            animation:roar 2.6s ease-in-out}
+                                                                                                                                                                                                            .marvel-stage.playing .team{
+                                                                                                                                                                                                              animation:shake 2.6s linear}
+                                                                                                                                                                                                              @keyframes hulk-left{
+                                                                                                                                                                                                                25%,75%{
+                                                                                                                                                                                                                  transform:rotate(155deg)}
+                                                                                                                                                                                                                }
+                                                                                                                                                                                                                @keyframes hulk-right{
+                                                                                                                                                                                                                  25%,75%{
+                                                                                                                                                                                                                    transform:rotate(-155deg)}
+                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                  @keyframes roar{
+                                                                                                                                                                                                                    25%,75%{
+                                                                                                                                                                                                                      height:18px;
+                                                                                                                                                                                                                      border-top-width:4px}
+                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                    @keyframes shake{
+                                                                                                                                                                                                                      0%,25%,80%,100%{
+                                                                                                                                                                                                                        transform:translate(0)}
+                                                                                                                                                                                                                        30%,40%,50%,60%,70%{
+                                                                                                                                                                                                                          transform:translate(-4px,3px)}
+                                                                                                                                                                                                                          35%,45%,55%,65%,75%{
+                                                                                                                                                                                                                            transform:translate(4px,-3px)}
+                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                          .thor{
+                                                                                                                                                                                                                            left:160px;
+                                                                                                                                                                                                                            z-index:3}
+                                                                                                                                                                                                                            .thor .torso{
+                                                                                                                                                                                                                              background:#244f73;
+                                                                                                                                                                                                                              border-radius:0;
+                                                                                                                                                                                                                              clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+                                                                                                                                                                                                                              .thor .arm{
+                                                                                                                                                                                                                                background:#f1c4aa}
+                                                                                                                                                                                                                                .thor .head{
+                                                                                                                                                                                                                                  background:#ddc26c;
+                                                                                                                                                                                                                                  border-top:14px solid #72adbd}
+                                                                                                                                                                                                                                  .thor .head::before,.thor .head::after{
+                                                                                                                                                                                                                                    content:'';
+                                                                                                                                                                                                                                    position:absolute;
+                                                                                                                                                                                                                                    top:-20px;
+                                                                                                                                                                                                                                    width:16px;
+                                                                                                                                                                                                                                    height:24px;
+                                                                                                                                                                                                                                    background:#9cd5df;
+                                                                                                                                                                                                                                    clip-path:polygon(0 0,100% 45%,70% 100%)}
+                                                                                                                                                                                                                                    .thor .head::before{
+                                                                                                                                                                                                                                      left:-12px}
+                                                                                                                                                                                                                                      .thor .head::after{
+                                                                                                                                                                                                                                        right:-12px;
+                                                                                                                                                                                                                                        transform:scaleX(-1)}
+                                                                                                                                                                                                                                        .thor .legs i{
+                                                                                                                                                                                                                                          background:#e3b84b;
+                                                                                                                                                                                                                                          border-color:#204d6d}
+                                                                                                                                                                                                                                          .thor .cape{
+                                                                                                                                                                                                                                            left:8px;
+                                                                                                                                                                                                                                            top:57px;
+                                                                                                                                                                                                                                            width:110px;
+                                                                                                                                                                                                                                            height:128px;
+                                                                                                                                                                                                                                            background:#bc341d;
+                                                                                                                                                                                                                                            border-radius:8px}
+                                                                                                                                                                                                                                            .thor .discs{
+                                                                                                                                                                                                                                              left:40px;
+                                                                                                                                                                                                                                              top:65px;
+                                                                                                                                                                                                                                              width:15px;
+                                                                                                                                                                                                                                              height:15px;
+                                                                                                                                                                                                                                              border-radius:50%;
+                                                                                                                                                                                                                                              background:#9ac5dd;
+                                                                                                                                                                                                                                              box-shadow:32px 0 #9ac5dd,0 25px #9ac5dd,32px 25px #9ac5dd}
+                                                                                                                                                                                                                                              .thor .hammer{
+                                                                                                                                                                                                                                                left:-4px;
+                                                                                                                                                                                                                                                top:126px;
+                                                                                                                                                                                                                                                width:17px;
+                                                                                                                                                                                                                                                height:55px;
+                                                                                                                                                                                                                                                background:#644129;
+                                                                                                                                                                                                                                                transform-origin:15px -50px}
+                                                                                                                                                                                                                                                .thor .hammer::after{
+                                                                                                                                                                                                                                                  content:'';
+                                                                                                                                                                                                                                                  position:absolute;
+                                                                                                                                                                                                                                                  top:0;
+                                                                                                                                                                                                                                                  left:-17px;
+                                                                                                                                                                                                                                                  width:50px;
+                                                                                                                                                                                                                                                  height:28px;
+                                                                                                                                                                                                                                                  background:#888f94;
+                                                                                                                                                                                                                                                  border-radius:4px}
+                                                                                                                                                                                                                                                  .thor .lightning{
+                                                                                                                                                                                                                                                    left:5px;
+                                                                                                                                                                                                                                                    top:-70px;
+                                                                                                                                                                                                                                                    width:35px;
+                                                                                                                                                                                                                                                    height:200px;
+                                                                                                                                                                                                                                                    background:#a7e4ff;
+                                                                                                                                                                                                                                                    clip-path:polygon(35% 0,100% 0,50% 42%,100% 42%,0 100%,35% 55%,0 55%);
+                                                                                                                                                                                                                                                    opacity:0}
+                                                                                                                                                                                                                                                    .thor.playing .left{
+                                                                                                                                                                                                                                                      animation:hammer-arm 2.5s ease-in-out}
+                                                                                                                                                                                                                                                      .thor.playing .hammer{
+                                                                                                                                                                                                                                                        animation:hammer 2.5s ease-in-out}
+                                                                                                                                                                                                                                                        .thor.playing .lightning{
+                                                                                                                                                                                                                                                          animation:lightning 2.5s linear}
+                                                                                                                                                                                                                                                          @keyframes hammer-arm{
+                                                                                                                                                                                                                                                            30%,65%{
+                                                                                                                                                                                                                                                              transform:rotate(160deg)}
+                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                            @keyframes hammer{
+                                                                                                                                                                                                                                                              30%,65%{
+                                                                                                                                                                                                                                                                transform:rotate(150deg)}
+                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                              @keyframes lightning{
+                                                                                                                                                                                                                                                                0%,34%,42%,50%,70%,100%{
+                                                                                                                                                                                                                                                                  opacity:0}
+                                                                                                                                                                                                                                                                  36%,40%,46%,48%,56%,62%{
+                                                                                                                                                                                                                                                                    opacity:1}
+                                                                                                                                                                                                                                                                  }
+                                                                                                                                                                                                                                                                  .cap{
+                                                                                                                                                                                                                                                                    left:495px;
+                                                                                                                                                                                                                                                                    z-index:3}
+                                                                                                                                                                                                                                                                    .cap .torso{
+                                                                                                                                                                                                                                                                      background:#389acc;
+                                                                                                                                                                                                                                                                      border-radius:15px}
+                                                                                                                                                                                                                                                                      .cap .head{
+                                                                                                                                                                                                                                                                        background:#ebbf9e;
+                                                                                                                                                                                                                                                                        border-top:16px solid #389acc}
+                                                                                                                                                                                                                                                                        .cap .arm{
+                                                                                                                                                                                                                                                                          background:#389acc}
+                                                                                                                                                                                                                                                                          .cap .arm::after{
+                                                                                                                                                                                                                                                                            content:'';
+                                                                                                                                                                                                                                                                            position:absolute;
+                                                                                                                                                                                                                                                                            bottom:0;
+                                                                                                                                                                                                                                                                            width:23px;
+                                                                                                                                                                                                                                                                            height:28px;
+                                                                                                                                                                                                                                                                            background:#aa351d;
+                                                                                                                                                                                                                                                                            border-radius:6px}
+                                                                                                                                                                                                                                                                            .cap .legs i{
+                                                                                                                                                                                                                                                                              background:#a43521;
+                                                                                                                                                                                                                                                                              border-top-color:#389acc}
+                                                                                                                                                                                                                                                                              .cap .star{
+                                                                                                                                                                                                                                                                                left:43px;
+                                                                                                                                                                                                                                                                                top:61px;
+                                                                                                                                                                                                                                                                                font-size:39px;
+                                                                                                                                                                                                                                                                                line-height:1;
+                                                                                                                                                                                                                                                                                color:#fff}
+                                                                                                                                                                                                                                                                                .cap .shield{
+                                                                                                                                                                                                                                                                                  right:-25px;
+                                                                                                                                                                                                                                                                                  top:110px;
+                                                                                                                                                                                                                                                                                  width:65px;
+                                                                                                                                                                                                                                                                                  height:65px;
+                                                                                                                                                                                                                                                                                  background:#399eca;
+                                                                                                                                                                                                                                                                                  border:7px solid #b63b21;
+                                                                                                                                                                                                                                                                                  box-shadow:inset 0 0 0 6px white;
+                                                                                                                                                                                                                                                                                  border-radius:50%;
+                                                                                                                                                                                                                                                                                  display:grid;
+                                                                                                                                                                                                                                                                                  place-items:center;
+                                                                                                                                                                                                                                                                                  transform-style:preserve-3d}
+                                                                                                                                                                                                                                                                                  .shield b{
+                                                                                                                                                                                                                                                                                    font-size:29px;
+                                                                                                                                                                                                                                                                                    color:white}
+                                                                                                                                                                                                                                                                                    .cap.playing .shield{
+                                                                                                                                                                                                                                                                                      animation:shield 2.8s ease-in-out}
+                                                                                                                                                                                                                                                                                      .cap.playing .right{
+                                                                                                                                                                                                                                                                                        animation:throw 2.8s ease-in-out}
+                                                                                                                                                                                                                                                                                        @keyframes shield{
+                                                                                                                                                                                                                                                                                          0%,100%{
+                                                                                                                                                                                                                                                                                            transform:translateX(0) rotateY(0)}
+                                                                                                                                                                                                                                                                                            45%{
+                                                                                                                                                                                                                                                                                              transform:translateX(50px) translateY(-70px) rotateY(720deg)}
+                                                                                                                                                                                                                                                                                              65%{
+                                                                                                                                                                                                                                                                                                transform:translateX(-40px) translateY(-100px) rotateY(1080deg)}
+                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                              @keyframes throw{
+                                                                                                                                                                                                                                                                                                25%,65%{
+                                                                                                                                                                                                                                                                                                  transform:rotate(-80deg)}
+                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                @media(max-width:760px){
+                                                                                                                                                                                                                                                                                                  header{
+                                                                                                                                                                                                                                                                                                    align-items:flex-start;
+                                                                                                                                                                                                                                                                                                    flex-direction:column;
+                                                                                                                                                                                                                                                                                                    gap:8px}
+                                                                                                                                                                                                                                                                                                    .stage{
+                                                                                                                                                                                                                                                                                                      height:360px}
+                                                                                                                                                                                                                                                                                                      .team{
+                                                                                                                                                                                                                                                                                                        transform:scale(.75)}
+                                                                                                                                                                                                                                                                                                        .marvel-stage.playing .team{
+                                                                                                                                                                                                                                                                                                          animation:shake-small 2.6s linear}
+                                                                                                                                                                                                                                                                                                          .sugar{
+                                                                                                                                                                                                                                                                                                            width:250px;
+                                                                                                                                                                                                                                                                                                            height:250px}
+                                                                                                                                                                                                                                                                                                            .pendulums{
+                                                                                                                                                                                                                                                                                                              top:45px}
+                                                                                                                                                                                                                                                                                                              .shadows{
+                                                                                                                                                                                                                                                                                                                top:260px}
+                                                                                                                                                                                                                                                                                                              }
+                                                                                                                                                                                                                                                                                                              @keyframes shake-small{
+                                                                                                                                                                                                                                                                                                                0%,25%,80%,100%{
+                                                                                                                                                                                                                                                                                                                  transform:scale(.75)}
+                                                                                                                                                                                                                                                                                                                  30%,40%,50%,60%,70%{
+                                                                                                                                                                                                                                                                                                                    transform:scale(.75) translate(-4px,3px)}
+                                                                                                                                                                                                                                                                                                                    35%,45%,55%,65%,75%{
+                                                                                                                                                                                                                                                                                                                      transform:scale(.75) translate(4px,-3px)}
+                                                                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                                                                    @media(max-width:520px){
+                                                                                                                                                                                                                                                                                                                      header,main,footer{
+                                                                                                                                                                                                                                                                                                                        padding:18px}
+                                                                                                                                                                                                                                                                                                                        nav{
+                                                                                                                                                                                                                                                                                                                          gap:14px}
+                                                                                                                                                                                                                                                                                                                          h1{
+                                                                                                                                                                                                                                                                                                                            font-size:33px}
+                                                                                                                                                                                                                                                                                                                            .stage{
+                                                                                                                                                                                                                                                                                                                              height:330px}
+                                                                                                                                                                                                                                                                                                                              .team{
+                                                                                                                                                                                                                                                                                                                                transform:scale(.43)}
+                                                                                                                                                                                                                                                                                                                                .marvel-stage.playing .team{
+                                                                                                                                                                                                                                                                                                                                  animation:shake-phone 2.6s linear}
+                                                                                                                                                                                                                                                                                                                                  .pendulums{
+                                                                                                                                                                                                                                                                                                                                    transform:translateX(-50%) scale(.75);
+                                                                                                                                                                                                                                                                                                                                    transform-origin:top}
+                                                                                                                                                                                                                                                                                                                                    .shadows{
+                                                                                                                                                                                                                                                                                                                                      transform:translateX(-50%) scale(.75);
+                                                                                                                                                                                                                                                                                                                                      top:230px}
+                                                                                                                                                                                                                                                                                                                                      .writing-stage{
+                                                                                                                                                                                                                                                                                                                                        padding:15px}
+                                                                                                                                                                                                                                                                                                                                        .sugar{
+                                                                                                                                                                                                                                                                                                                                          width:220px;
+                                                                                                                                                                                                                                                                                                                                          height:220px}
+                                                                                                                                                                                                                                                                                                                                          .sugar h2{
+                                                                                                                                                                                                                                                                                                                                            font-size:25px}
+                                                                                                                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                                                                                                                          @keyframes shake-phone{
+                                                                                                                                                                                                                                                                                                                                            0%,25%,80%,100%{
+                                                                                                                                                                                                                                                                                                                                              transform:scale(.43)}
+                                                                                                                                                                                                                                                                                                                                              30%,40%,50%,60%,70%{
+                                                                                                                                                                                                                                                                                                                                                transform:scale(.43) translate(-4px,3px)}
+                                                                                                                                                                                                                                                                                                                                                35%,45%,55%,65%,75%{
+                                                                                                                                                                                                                                                                                                                                                  transform:scale(.43) translate(4px,-3px)}
+                                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                                @media(prefers-reduced-motion:reduce){
+                                                                                                                                                                                                                                                                                                                                                  .ant{
+                                                                                                                                                                                                                                                                                                                                                    animation-play-state:paused}
+                                                                                                                                                                                                                                                                                                                                                    .playing .writing{
+                                                                                                                                                                                                                                                                                                                                                      animation-duration:.01s}
+                                                                                                                                                                                                                                                                                                                                                      .hero.playing *, .marvel-stage.playing .team{
+                                                                                                                                                                                                                                                                                                                                                        animation-duration:.01s}
+                                                                                                                                                                                                                                                                                                                                                        .playing .pendulum{
+                                                                                                                                                                                                                                                                                                                                                          animation-duration:.01s}
+                                                                                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                                                                        .team{
+                                                                                                                                                                                                                                                                                                                                                          position:absolute;
+                                                                                                                                                                                                                                                                                                                                                          left:50%;
+                                                                                                                                                                                                                                                                                                                                                          top:50%;
+                                                                                                                                                                                                                                                                                                                                                          margin-left:-340px;
+                                                                                                                                                                                                                                                                                                                                                          margin-top:-165px}
+
+/* Молот закреплён в кисти: рукоять и ладонь вращаются вместе с рукой. */
+.thor .arm.left { z-index: 4; }
+.thor .arm.left .hammer {
+  left: 7px; top: 60px; width: 9px; height: 62px;
+  background: repeating-linear-gradient(0deg, #704727 0 8px, #a0794d 8px 10px);
+  transform: none; animation: none; z-index: 1;
+}
+.thor .arm.left .hammer::after {
+  left: -19px; top: 43px; width: 47px; height: 28px;
+  border: 2px solid #727d83; border-radius: 4px;
+  background: linear-gradient(90deg, #858e94, #bec4c7 45%, #929ca2);
+}
+.thor .arm.left .grip {
+  left: 3px; top: 62px; width: 17px; height: 14px;
+  background: #e8b595; border-radius: 5px; z-index: 2;
+}
+/* 421 кадр: около 60 смен кадров в секунду, сначала буквы, затем росчерк. */
+.writing { background-size: 2100% 2100%; }
+.playing .writing { animation: write 7s steps(1, end) forwards; }
+@media(prefers-reduced-motion:reduce) {
+  .playing .writing { animation-duration: .01s; }
+}
